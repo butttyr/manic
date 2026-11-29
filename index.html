@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МАНИК — Неоновый маникюр</title>
+<title>МАНИК — Студия маникюра</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;700;900&display=swap');
 
   :root {
-    --neon-pink: #ff00ff;
-    --neon-purple: #9d00ff;
-    --neon-cyan: #00ffff;
-    --black: #050505;
+    --pink: #ff00ff; /* Твоя фуксия */
+    --black: #000000; /* Чистый черный */
     --dark-gray: #111111;
     --text-light: #ffffff;
-    --text-muted: #888888;
+    --text-muted: #aaaaaa;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,17 +25,10 @@
     overflow-x: hidden;
   }
 
-  .neon-text {
-    color: #fff;
-    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink), 0 0 80px var(--neon-pink);
-  }
-
   /* Шапка */
   header {
-    background-color: rgba(5, 5, 5, 0.9) !important;
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--neon-pink);
-    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+    background-color: var(--black) !important;
+    border-bottom: 1px solid #222;
     position: sticky; top: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 6%; flex-wrap: wrap; gap: 15px;
@@ -46,29 +37,28 @@
   .logo {
     font-family: 'Monsieur La Doulaise', cursive;
     font-size: 2.5rem; color: #fff; letter-spacing: 2px;
-    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
   }
 
   nav a {
     color: var(--text-light) !important; text-decoration: none; margin-left: 20px;
     font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-    transition: color 0.3s, text-shadow 0.3s;
+    transition: color 0.3s;
   }
-  nav a:hover { color: var(--neon-cyan) !important; text-shadow: 0 0 10px var(--neon-cyan); }
+  nav a:hover { color: var(--pink) !important; }
 
+  /* Черная кнопка Telegram */
   .btn-tg {
-    background: transparent; color: var(--neon-pink) !important; border: 2px solid var(--neon-pink);
+    background: var(--black); color: #fff !important; border: 1px solid #444;
     padding: 8px 20px; border-radius: 5px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;
-    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2), inset 0 0 10px rgba(255, 0, 255, 0.1);
     transition: all 0.3s; text-decoration: none;
   }
-  .btn-tg:hover { background: var(--neon-pink); color: #000 !important; box-shadow: 0 0 20px var(--neon-pink), inset 0 0 10px #fff; }
+  .btn-tg:hover { border-color: var(--pink); color: var(--pink) !important; }
 
   /* Главный экран */
   .hero {
-    background: linear-gradient(rgba(5,5,5,0.8), rgba(5,5,5,0.9)), url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 60px 20px; border-bottom: 2px solid var(--neon-purple);
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    min-height: 85vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 20px; border-bottom: 1px solid #222;
   }
 
   .hero h1 {
@@ -78,94 +68,93 @@
 
   .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: #ccc; max-width: 600px; margin-bottom: 40px; font-weight: 300; }
 
+  /* Главная кнопка */
   .btn-main {
-    background: var(--neon-pink); color: #000; padding: 16px 45px; border-radius: 5px;
-    font-weight: 900; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none;
-    border: none; cursor: pointer; box-shadow: 0 0 15px var(--neon-pink), 0 0 30px rgba(255, 0, 255, 0.5);
-    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--black); color: #fff; padding: 16px 45px; border-radius: 5px;
+    font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none;
+    border: 2px solid var(--pink); cursor: pointer; transition: all 0.3s;
   }
-  .btn-main:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--neon-pink), 0 0 60px var(--neon-pink); }
+  .btn-main:hover { background: var(--pink); color: #000; }
 
   /* Прайс-лист */
-  .pricelist { padding: 100px 6%; background: #050505; }
+  .pricelist { padding: 100px 6%; background: var(--black); }
   
   .pricelist h2 {
     text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900;
     text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px;
   }
-  .pricelist h2 span { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+  .pricelist h2 span { color: var(--pink); }
 
   .price-category {
-    max-width: 900px; margin: 0 auto 50px; background: var(--dark-gray);
-    border: 1px solid #333; border-radius: 10px; overflow: hidden;
-    box-shadow: 0 0 20px rgba(255, 0, 255, 0.05);
+    max-width: 900px; margin: 0 auto 50px; background: #0a0a0a;
+    border: 1px solid #222; border-radius: 10px; overflow: hidden;
   }
 
   .price-category h3 {
-    background: #1a1a1a; padding: 20px; font-size: 1.3rem; text-transform: uppercase;
-    letter-spacing: 2px; color: var(--neon-pink); border-bottom: 1px solid #333;
+    background: #111; padding: 20px; font-size: 1.3rem; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--pink); border-bottom: 1px solid #222;
   }
 
   .price-row {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 15px 20px; border-bottom: 1px solid #222; transition: background 0.3s;
+    padding: 15px 20px; border-bottom: 1px solid #1a1a1a; transition: background 0.3s;
   }
   .price-row:last-child { border-bottom: none; }
-  .price-row:hover { background: #161616; }
+  .price-row:hover { background: #111; }
   
   .price-name { color: #ddd; font-size: 0.95rem; padding-right: 20px; }
   .price-desc { display: block; font-size: 0.8rem; color: #666; margin-top: 4px; }
-  .price-val { color: var(--neon-cyan); font-weight: 900; font-size: 1.1rem; white-space: nowrap; text-shadow: 0 0 8px rgba(0, 255, 255, 0.3); }
+  .price-val { color: #fff; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
   .price-val.old { text-decoration: line-through; color: #555; font-size: 0.9rem; margin-right: 10px; }
 
   /* Галерея */
-  .gallery { background: #000; border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 100px 6%; }
+  .gallery { background: var(--black); border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 100px 6%; }
   .gallery h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px; }
-  .gallery h2 span { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+  .gallery h2 span { color: var(--pink); }
   
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
   .gallery-item { position: relative; border-radius: 8px; aspect-ratio: 1 / 1; cursor: pointer; border: 1px solid #333; transition: all 0.3s; overflow: hidden; }
-  .gallery-item:hover { border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+  .gallery-item:hover { border-color: var(--pink); }
   .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-  .gallery-item:hover img { transform: scale(1.1); }
+  .gallery-item:hover img { transform: scale(1.05); }
 
   /* Запись */
-  .booking { background: #050505; padding: 100px 6%; }
+  .booking { background: var(--black); padding: 100px 6%; }
   .booking h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px; }
-  .booking h2 span { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+  .booking h2 span { color: var(--pink); }
 
   .booking form { max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .booking input, .booking select, .booking textarea {
-    width: 100%; padding: 15px; background: #111; border: 1px solid #333;
-    color: #fff; border-radius: 5px; font-size: 0.95rem; font-family: inherit; outline: none; transition: border 0.3s, box-shadow 0.3s;
+    width: 100%; padding: 15px; background: #0a0a0a; border: 1px solid #333;
+    color: #fff; border-radius: 5px; font-size: 0.95rem; font-family: inherit; outline: none; transition: border 0.3s;
   }
-  .booking input:focus, .booking select:focus, .booking textarea:focus { border-color: var(--neon-pink); box-shadow: 0 0 10px rgba(255, 0, 255, 0.3); }
+  .booking input:focus, .booking select:focus, .booking textarea:focus { border-color: var(--pink); }
   .booking textarea, .booking button { grid-column: 1 / -1; }
   .booking button { justify-self: center; width: 100%; }
-  .form-msg { grid-column: 1 / -1; text-align: center; color: var(--neon-cyan); font-weight: 700; }
+  .form-msg { grid-column: 1 / -1; text-align: center; color: var(--pink); font-weight: 700; }
 
   /* Карта */
-  .map-section { padding: 0; border-top: 2px solid var(--neon-pink); position: relative; }
+  .map-section { padding: 0; border-top: 1px solid #222; position: relative; }
   .map-container { width: 100%; height: 450px; }
-  .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(100%) sepia(100%) hue-rotate(250deg) saturate(500%) contrast(100%); transition: filter 0.5s; }
+  .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(100%) contrast(100%); transition: filter 0.5s; }
   .map-container:hover iframe { filter: none; }
   .map-btn-wrapper { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; }
-  .map-btn { background: var(--neon-pink); color: #000; padding: 14px 35px; border-radius: 5px; font-weight: 900; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 0 15px var(--neon-pink); }
-  .map-btn:hover { background: var(--neon-cyan); box-shadow: 0 0 25px var(--neon-cyan); }
+  .map-btn { background: var(--black); color: #fff; padding: 14px 35px; border-radius: 5px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; border: 2px solid var(--pink); }
+  .map-btn:hover { background: var(--pink); color: #000; }
 
   /* Подвал */
-  footer { background: #000; padding: 60px 6% 30px; border-top: 1px solid #222; text-align: center; }
+  footer { background: var(--black); padding: 60px 6% 30px; border-top: 1px solid #222; text-align: center; }
   .footer-wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; max-width: 1000px; margin: 0 auto 40px; text-align: left; }
-  .footer-col h4 { color: var(--neon-pink); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; }
+  .footer-col h4 { color: var(--pink); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; }
   .footer-col p, .footer-col a { color: var(--text-muted); text-decoration: none; display: block; margin-bottom: 10px; transition: color 0.3s; }
-  .footer-col a:hover { color: var(--neon-cyan); text-shadow: 0 0 5px var(--neon-cyan); }
+  .footer-col a:hover { color: #fff; }
   .footer-bottom { color: #444; font-size: 0.8rem; border-top: 1px solid #111; padding-top: 20px; }
 
   /* Модалка */
   .modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; background-color: rgba(0,0,0,0.95); padding: 20px; }
   .modal.active { display: flex; }
-  .modal-content img { max-width: 90vw; max-height: 85vh; border: 2px solid var(--neon-pink); box-shadow: 0 0 30px var(--neon-pink); border-radius: 10px; }
-  .modal-close { position: absolute; top: 30px; right: 40px; font-size: 3rem; color: var(--neon-pink); cursor: pointer; text-shadow: 0 0 10px var(--neon-pink); }
+  .modal-content img { max-width: 90vw; max-height: 85vh; border: 1px solid var(--pink); border-radius: 10px; }
+  .modal-close { position: absolute; top: 30px; right: 40px; font-size: 3rem; color: #fff; cursor: pointer; }
 
   @media (max-width: 768px) {
     header { flex-direction: column; text-align: center; }
@@ -193,12 +182,11 @@
 </header>
 
 <section class="hero">
-  <h1 class="neon-text">Ярче<br>чем<br>ожидаешь</h1>
+  <h1>Ярче<br>чем<br>ожидаешь</h1>
   <p>Твой неоновый маникюр ждет тебя. Дерзкий дизайн, идеальная форма и атмосфера, в которую хочется возвращаться.</p>
   <a href="#booking" class="btn-main">Записаться</a>
 </section>
 
-<!-- НОВЫЙ БЛОК: ПРАЙС-ЛИСТ -->
 <section id="price" class="pricelist">
   <h2>Прайс <span>лист</span></h2>
 
@@ -208,7 +196,7 @@
     <div class="price-row"><div class="price-name">Мужской маникюр</div><div class="price-val">1300 ₽</div></div>
     <div class="price-row"><div class="price-name">Японский маникюр</div><div class="price-val">1300 ₽</div></div>
     <div class="price-row"><div class="price-name">Бондирование ногтей</div><div class="price-val">2000 ₽</div></div>
-    <div class="price-row"><div class="price-name">Маникюр с покрытием <span class="price-desc">(аппаратный/комбинированный + опил формы + укрепление торцов + гель-лак)</span></div><div class="price-val">2000 ₽</div></div>
+    <div class="price-row"><div class="price-name">Маникюр с покрытием <span class="price-desc">(аппаратный + опил формы + укрепление + гель-лак)</span></div><div class="price-val">2000 ₽</div></div>
   </div>
 
   <div class="price-category">
@@ -232,18 +220,18 @@
 
   <div class="price-category">
     <h3>Дизайн</h3>
-    <div class="price-row"><div class="price-name">Лёгкий дизайн <span class="price-desc">(френч, лунки, рисунки, градиент, поталь, наклейка, стемпинг, втирка, паетки, блестки, акварельная краска)</span></div><div class="price-val">500 ₽</div></div>
-    <div class="price-row"><div class="price-name">Средний дизайн <span class="price-desc">(двухсоставной: френч+стемпинг, френч+втирка, френч+рисунок, кошачий глаз+градиент и т.д.)</span></div><div class="price-val">700 ₽</div></div>
-    <div class="price-row"><div class="price-name">Сложный дизайн <span class="price-desc">(фигурки, пирсинг, сложная роспись, аэрография, лепка, инкрустация кристаллами, mood board)</span></div><div class="price-val">1000 ₽</div></div>
+    <div class="price-row"><div class="price-name">Лёгкий дизайн <span class="price-desc">(френч, лунки, рисунки, градиент, стемпинг, втирка)</span></div><div class="price-val">500 ₽</div></div>
+    <div class="price-row"><div class="price-name">Средний дизайн <span class="price-desc">(двухсоставной: френч+стемпинг, кошачий глаз+градиент)</span></div><div class="price-val">700 ₽</div></div>
+    <div class="price-row"><div class="price-name">Сложный дизайн <span class="price-desc">(фигурки, пирсинг, роспись, лепка, инкрустация)</span></div><div class="price-val">1000 ₽</div></div>
   </div>
 
   <div class="price-category">
     <h3>Педикюр</h3>
-    <div class="price-row"><div class="price-name">Педикюр без покрытия</div><div class="price-val">1300 ₽</div></div>
-    <div class="price-row"><div class="price-name">Педикюр без покрытия <span class="price-desc">(обработка пальцев ног + стопы)</span></div><div class="price-val">1600 ₽</div></div>
-    <div class="price-row"><div class="price-name">Педикюр + пальцы ног <span class="price-desc">(обработка пальчиков + покрытие)</span></div><div class="price-val">2000 ₽</div></div>
-    <div class="price-row"><div class="price-name">Педикюр с покрытием <span class="price-desc">(полная обработка стоп + покрытие)</span></div><div class="price-val">2500 ₽</div></div>
-    <div class="price-row"><div class="price-name">Педикюр мужской <span class="price-desc">(обработка кожи стоп + уход + массаж)</span></div><div class="price-val">2500 ₽</div></div>
+    <div class="price-row"><div class="price-name">Педикюр без покрытия (пальцы)</div><div class="price-val">1300 ₽</div></div>
+    <div class="price-row"><div class="price-name">Педикюр без покрытия (пальцы + стопы)</div><div class="price-val">1600 ₽</div></div>
+    <div class="price-row"><div class="price-name">Педикюр + пальцы ног (с покрытием)</div><div class="price-val">2000 ₽</div></div>
+    <div class="price-row"><div class="price-name">Педикюр с покрытием (полный)</div><div class="price-val">2500 ₽</div></div>
+    <div class="price-row"><div class="price-name">Педикюр мужской</div><div class="price-val">2500 ₽</div></div>
   </div>
 
   <div class="price-category">
@@ -267,7 +255,7 @@
     <div class="price-row"><div class="price-name">Снятие чужого наращивания</div><div class="price-val">+ 200 ₽</div></div>
     <div class="price-row"><div class="price-name">Поднятие клюющего ногтя</div><div class="price-val">+ 100 ₽</div></div>
     <div class="price-row"><div class="price-name">Наращивание одного ногтя</div><div class="price-val">+ 100 ₽</div></div>
-    <div class="price-row"><div class="price-name">Восстановление архитектуры ногтей</div><div class="price-val">+ 300 ₽</div></div>
+    <div class="price-row"><div class="price-name">Восстановление архитектуры</div><div class="price-val">+ 300 ₽</div></div>
   </div>
 </section>
 
@@ -313,7 +301,7 @@
   <div class="footer-wrap">
     <div class="footer-col">
       <h4>Manic Studio</h4>
-      <p>Неоновый маникюр</p>
+      <p>Студия маникюра</p>
       <p>г. Саратов</p>
     </div>
     <div class="footer-col">
