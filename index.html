@@ -8,8 +8,8 @@
   @import url('https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;700;900&display=swap');
 
   :root {
-    --pink: #ff00ff; /* Фуксия */
-    --black: #000000; /* Чистый черный */
+    --pink: #ff00ff;
+    --black: #000000;
     --text-light: #ffffff;
     --text-muted: #aaaaaa;
   }
@@ -33,19 +33,14 @@
     padding: 16px 6%; flex-wrap: wrap; gap: 15px;
   }
 
-  .logo {
-    font-family: 'Monsieur La Doulaise', cursive;
-    font-size: 2.5rem; color: #fff; letter-spacing: 2px;
-  }
+  .logo { font-family: 'Monsieur La Doulaise', cursive; font-size: 2.5rem; color: #fff; letter-spacing: 2px; }
 
   nav a {
     color: var(--text-light) !important; text-decoration: none; margin-left: 20px;
-    font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-    transition: color 0.3s;
+    font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s;
   }
   nav a:hover { color: var(--pink) !important; }
 
-  /* Черная кнопка Telegram */
   .btn-tg {
     background: var(--black); color: #fff !important; border: 1px solid #444;
     padding: 8px 20px; border-radius: 5px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;
@@ -55,52 +50,69 @@
 
   /* Главный экран */
   .hero {
-    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    min-height: 85vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 60px 20px; border-bottom: 1px solid #222;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    min-height: 95vh; display: flex; align-items: center; justify-content: space-between;
+    padding: 60px 10%; border-bottom: 1px solid #222; overflow: hidden; gap: 40px; flex-wrap: wrap;
   }
 
+  .hero-content { flex: 1 1 400px; text-align: left; z-index: 2; }
+  
   .hero h1 {
-    font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 900; margin-bottom: 20px;
-    line-height: 1.1; text-transform: uppercase; letter-spacing: 5px;
+    font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; margin-bottom: 20px;
+    line-height: 1.1; text-transform: uppercase; letter-spacing: 3px;
   }
 
-  .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: #ccc; max-width: 600px; margin-bottom: 40px; font-weight: 300; }
+  .hero p { font-size: clamp(1rem, 1.5vw, 1.2rem); color: #ccc; max-width: 500px; margin-bottom: 40px; font-weight: 300; }
 
-  /* Главная кнопка */
   .btn-main {
     background: var(--black); color: #fff; padding: 16px 45px; border-radius: 5px;
     font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none;
-    border: 2px solid var(--pink); cursor: pointer; transition: all 0.3s;
+    border: 2px solid var(--pink); cursor: pointer; transition: all 0.3s; display: inline-block;
   }
-  .btn-main:hover { background: var(--pink); color: #000; }
+  .btn-main:hover { background: var(--pink); color: #000; box-shadow: 0 0 20px var(--pink); }
+
+  /* 3D КУБ */
+  .cube-container {
+    flex: 1 1 300px; display: flex; justify-content: center; align-items: center;
+    perspective: 1000px; z-index: 1; min-height: 350px;
+  }
+
+  .cube {
+    width: 200px; height: 200px; position: relative;
+    transform-style: preserve-3d;
+    animation: rotateCube 15s infinite linear;
+  }
+
+  .cube-face {
+    position: absolute; width: 200px; height: 200px;
+    border: 2px solid var(--pink); box-shadow: 0 0 15px rgba(255,0,255,0.3) inset, 0 0 15px rgba(255,0,255,0.3);
+    background-size: cover; background-position: center; opacity: 0.8; transition: opacity 0.3s;
+  }
+  .cube-face:hover { opacity: 1; }
+
+  .front  { transform: translateZ(100px); background-image: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=300&q=80'); }
+  .back   { transform: rotateY(180deg) translateZ(100px); background-image: url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=300&q=80'); }
+  .right  { transform: rotateY(90deg) translateZ(100px); background-image: url('https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=300&q=80'); }
+  .left   { transform: rotateY(-90deg) translateZ(100px); background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=300&q=80'); }
+  .top    { transform: rotateX(90deg) translateZ(100px); background-image: url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=300&q=80'); }
+  .bottom { transform: rotateX(-90deg) translateZ(100px); background-image: url('https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?auto=format&fit=crop&w=300&q=80'); }
+
+  @keyframes rotateCube {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+  }
 
   /* Прайс-лист */
   .pricelist { padding: 100px 6%; background: var(--black); }
-  
-  .pricelist h2 {
-    text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900;
-    text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px;
-  }
+  .pricelist h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px; }
   .pricelist h2 span { color: var(--pink); }
 
-  .price-category {
-    max-width: 900px; margin: 0 auto 50px; background: #0a0a0a;
-    border: 1px solid #222; border-radius: 10px; overflow: hidden;
-  }
+  .price-category { max-width: 900px; margin: 0 auto 50px; background: #0a0a0a; border: 1px solid #222; border-radius: 10px; overflow: hidden; }
+  .price-category h3 { background: #111; padding: 20px; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px; color: var(--pink); border-bottom: 1px solid #222; }
 
-  .price-category h3 {
-    background: #111; padding: 20px; font-size: 1.3rem; text-transform: uppercase;
-    letter-spacing: 2px; color: var(--pink); border-bottom: 1px solid #222;
-  }
-
-  .price-row {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 15px 20px; border-bottom: 1px solid #1a1a1a; transition: background 0.3s;
-  }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; padding: 15px 20px; border-bottom: 1px solid #1a1a1a; transition: background 0.3s; }
   .price-row:last-child { border-bottom: none; }
   .price-row:hover { background: #111; }
-  
   .price-name { color: #ddd; font-size: 0.95rem; padding-right: 20px; }
   .price-desc { display: block; font-size: 0.8rem; color: #666; margin-top: 4px; }
   .price-val { color: #fff; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
@@ -110,10 +122,9 @@
   .gallery { background: var(--black); border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 100px 6%; }
   .gallery h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px; }
   .gallery h2 span { color: var(--pink); }
-  
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
   .gallery-item { position: relative; border-radius: 8px; aspect-ratio: 1 / 1; cursor: pointer; border: 1px solid #333; transition: all 0.3s; overflow: hidden; }
-  .gallery-item:hover { border-color: var(--pink); }
+  .gallery-item:hover { border-color: var(--pink); box-shadow: 0 0 15px rgba(255,0,255,0.2); }
   .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
   .gallery-item:hover img { transform: scale(1.05); }
 
@@ -121,12 +132,8 @@
   .booking { background: var(--black); padding: 100px 6%; }
   .booking h2 { text-align: center; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; margin-bottom: 60px; letter-spacing: 3px; }
   .booking h2 span { color: var(--pink); }
-
   .booking form { max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .booking input, .booking select, .booking textarea {
-    width: 100%; padding: 15px; background: #0a0a0a; border: 1px solid #333;
-    color: #fff; border-radius: 5px; font-size: 0.95rem; font-family: inherit; outline: none; transition: border 0.3s;
-  }
+  .booking input, .booking select, .booking textarea { width: 100%; padding: 15px; background: #0a0a0a; border: 1px solid #333; color: #fff; border-radius: 5px; font-size: 0.95rem; font-family: inherit; outline: none; transition: border 0.3s; }
   .booking input:focus, .booking select:focus, .booking textarea:focus { border-color: var(--pink); }
   .booking textarea, .booking button { grid-column: 1 / -1; }
   .booking button { justify-self: center; width: 100%; }
@@ -135,15 +142,8 @@
   /* Карта */
   .map-section { padding: 0; border-top: 1px solid #222; position: relative; }
   .map-container { width: 100%; height: 450px; }
-  
-  /* ВОТ ТУТ ИСПРАВЛЕНИЕ: Карта теперь просто темная, без кислотного оттенка */
-  .map-container iframe { 
-    width: 100%; height: 100%; border: none; 
-    filter: grayscale(100%) invert(90%) contrast(90%); 
-    transition: filter 0.3s; 
-  }
-  .map-container:hover iframe { filter: grayscale(0%) invert(0%) contrast(100%); } /* При наведении становится обычной */
-
+  .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(90%) contrast(90%); transition: filter 0.3s; }
+  .map-container:hover iframe { filter: grayscale(0%) invert(0%) contrast(100%); }
   .map-btn-wrapper { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; }
   .map-btn { background: var(--black); color: #fff; padding: 14px 35px; border-radius: 5px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; border: 2px solid var(--pink); transition: all 0.3s; }
   .map-btn:hover { background: var(--pink); color: #000; }
@@ -162,6 +162,13 @@
   .modal-content img { max-width: 90vw; max-height: 85vh; border: 1px solid var(--pink); border-radius: 10px; }
   .modal-close { position: absolute; top: 30px; right: 40px; font-size: 3rem; color: #fff; cursor: pointer; }
 
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; text-align: center; padding: 60px 5%; }
+    .hero-content { text-align: center; }
+    .hero p { margin: 0 auto 40px; }
+    .cube-container { margin-top: 40px; }
+  }
+
   @media (max-width: 768px) {
     header { flex-direction: column; text-align: center; }
     nav { margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -170,6 +177,14 @@
     .footer-wrap { flex-direction: column; text-align: center; }
     .price-row { flex-direction: column; align-items: flex-start; }
     .price-val { margin-top: 5px; }
+    .cube { width: 150px; height: 150px; }
+    .cube-face { width: 150px; height: 150px; }
+    .front { transform: translateZ(75px); }
+    .back { transform: rotateY(180deg) translateZ(75px); }
+    .right { transform: rotateY(90deg) translateZ(75px); }
+    .left { transform: rotateY(-90deg) translateZ(75px); }
+    .top { transform: rotateX(90deg) translateZ(75px); }
+    .bottom { transform: rotateX(-90deg) translateZ(75px); }
   }
 </style>
 </head>
@@ -188,9 +203,23 @@
 </header>
 
 <section class="hero">
-  <h1>Ярче<br>чем<br>ожидаешь</h1>
-  <p>Твой неоновый маникюр ждет тебя. Дерзкий дизайн, идеальная форма и атмосфера, в которую хочется возвращаться.</p>
-  <a href="#booking" class="btn-main">Записаться</a>
+  <div class="hero-content">
+    <h1>Ярче<br>чем<br>ожидаешь</h1>
+    <p>Твой неоновый маникюр ждет тебя. Дерзкий дизайн, идеальная форма и атмосфера, в которую хочется возвращаться.</p>
+    <a href="#booking" class="btn-main">Записаться</a>
+  </div>
+  
+  <!-- 3D КУБ С ФОТО -->
+  <div class="cube-container">
+    <div class="cube">
+      <div class="cube-face front"></div>
+      <div class="cube-face back"></div>
+      <div class="cube-face right"></div>
+      <div class="cube-face left"></div>
+      <div class="cube-face top"></div>
+      <div class="cube-face bottom"></div>
+    </div>
+  </div>
 </section>
 
 <section id="price" class="pricelist">
