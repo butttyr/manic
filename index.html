@@ -8,9 +8,8 @@
   @import url('https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;700;900&display=swap');
 
   :root {
-    --pink: #ff00ff; /* Твоя фуксия */
+    --pink: #ff00ff; /* Фуксия */
     --black: #000000; /* Чистый черный */
-    --dark-gray: #111111;
     --text-light: #ffffff;
     --text-muted: #aaaaaa;
   }
@@ -136,10 +135,17 @@
   /* Карта */
   .map-section { padding: 0; border-top: 1px solid #222; position: relative; }
   .map-container { width: 100%; height: 450px; }
-  .map-container iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%) invert(100%) contrast(100%); transition: filter 0.5s; }
-  .map-container:hover iframe { filter: none; }
+  
+  /* ВОТ ТУТ ИСПРАВЛЕНИЕ: Карта теперь просто темная, без кислотного оттенка */
+  .map-container iframe { 
+    width: 100%; height: 100%; border: none; 
+    filter: grayscale(100%) invert(90%) contrast(90%); 
+    transition: filter 0.3s; 
+  }
+  .map-container:hover iframe { filter: grayscale(0%) invert(0%) contrast(100%); } /* При наведении становится обычной */
+
   .map-btn-wrapper { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 10; }
-  .map-btn { background: var(--black); color: #fff; padding: 14px 35px; border-radius: 5px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; border: 2px solid var(--pink); }
+  .map-btn { background: var(--black); color: #fff; padding: 14px 35px; border-radius: 5px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; border: 2px solid var(--pink); transition: all 0.3s; }
   .map-btn:hover { background: var(--pink); color: #000; }
 
   /* Подвал */
